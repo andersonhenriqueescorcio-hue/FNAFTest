@@ -1,0 +1,1319 @@
+/* Configurações Gerais */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+    /* Fonte estilo terminal antigo */
+}
+
+body {
+    background-color: #030303;
+    color: #a0a5a8;
+    overflow-x: hidden;
+}
+
+
+/* Efeito de Scanlines CRT (Linhas de TV antiga) */
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+
+/* Moldura do Monitor */
+
+.monitor-frame {
+    border: 12px solid #1a1a1a;
+    border-radius: 20px;
+    margin: 10px;
+    background-color: #0d0d0d;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 1), 0 0 20px rgba(0, 0, 0, 0.8);
+    min-height: calc(100vh - 20px);
+}
+
+
+/* Header Estilo Terminal */
+
+header {
+    background-color: #111;
+    border-bottom: 2px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+}
+
+.live-indicator {
+    color: #ff003c;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.blink-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: #ff003c;
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: pulse 1s infinite alternate;
+}
+
+.terminal-title {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+
+/* Navegação com Cores Neon Tremeluzentes */
+
+nav .nav-btn {
+    text-decoration: none;
+    padding: 8px 16px;
+    margin: 0 5px;
+    font-weight: bold;
+    background: #000;
+    border: 2px solid #333;
+    transition: 0.2s;
+    font-size: 0.9rem;
+}
+
+.btn-green {
+    color: #00ff66;
+    border-color: #00ff66;
+}
+
+.btn-purple {
+    color: #9933ff;
+    border-color: #9933ff;
+}
+
+.btn-pink {
+    color: #ff0066;
+    border-color: #ff0066;
+}
+
+.btn-yellow {
+    color: #ffcc00;
+    border-color: #ffcc00;
+}
+
+nav .nav-btn:hover,
+nav .nav-btn.active {
+    background: currentColor;
+    color: #000;
+    box-shadow: 0 0 15px currentColor;
+    animation: flicker 0.15s infinite;
+}
+
+
+/* Layout do Escritório (Home) */
+
+.office-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr 250px;
+    min-height: 80vh;
+}
+
+.wall-left {
+    border-right: 2px dashed #222;
+    padding: 20px;
+    background: linear-gradient(to right, #050505, #0d0d0d);
+}
+
+.poster-celebrate {
+    border: 3px solid #444;
+    padding: 10px;
+    text-align: center;
+    background: #000;
+}
+
+.poster-celebrate h3 {
+    color: #ff003c;
+    margin-top: 5px;
+    letter-spacing: 2px;
+}
+
+.plush-box {
+    margin-top: 40px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.plush-box img {
+    width: 130px;
+    filter: brightness(0.4) contrast(1.2);
+    transition: 0.2s;
+}
+
+.plush-box img:hover {
+    filter: brightness(0.9);
+    transform: scale(1.05);
+}
+
+.plush-box p {
+    color: #ff003c;
+    font-size: 0.7rem;
+    margin-top: 5px;
+}
+
+
+/* Painel de Texto Central */
+
+.main-screen {
+    padding: 40px;
+}
+
+.welcome-banner h1 {
+    color: #fff;
+    font-size: 2.2rem;
+}
+
+.welcome-banner h2 {
+    color: #ff003c;
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+}
+
+.intro-box {
+    background-color: #111;
+    border: 1px solid #333;
+    padding: 25px;
+    border-radius: 4px;
+    line-height: 1.6;
+}
+
+.intro-box h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 5px;
+}
+
+.warning-text {
+    color: #ffcc00;
+    margin-top: 15px;
+    font-size: 0.85rem;
+}
+
+
+/* Parede Direita e Adereços */
+
+.wall-right {
+    border-left: 2px dashed #222;
+    padding: 20px;
+    background: linear-gradient(to left, #050505, #0d0d0d);
+}
+
+.desk-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* Ventilador do Escritório em CSS Animado */
+
+.fan {
+    width: 120px;
+    height: 120px;
+    border: 4px double #444;
+    border-radius: 50%;
+    position: relative;
+    background: repeating-conic-gradient(from 0deg, #222 0deg 30deg, transparent 30deg 60deg);
+    animation: spin 0.1s linear infinite;
+}
+
+.hint-text {
+    font-size: 0.7rem;
+    color: #444;
+    text-align: center;
+    margin-top: 40px;
+}
+
+
+/* Exibição de Conteúdo (Jogos, Livros, Lore) */
+
+.data-container {
+    padding: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.data-container h2 {
+    color: #fff;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+
+.grid-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 25px;
+}
+
+.fnaf-card {
+    background-color: #111;
+    border-left: 4px solid #333;
+    padding: 20px;
+}
+
+.fnaf-card:hover {
+    border-left-color: #ff003c;
+    background-color: #141414;
+}
+
+.card-header {
+    color: #fff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.fnaf-card p {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+
+/* Linha do tempo da Lore */
+
+.timeline-vertical {
+    border-left: 2px dashed #333;
+    padding-left: 20px;
+    margin-left: 10px;
+}
+
+.timeline-node {
+    margin-bottom: 35px;
+    position: relative;
+}
+
+.timeline-node::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    background-color: #ff003c;
+    border-radius: 50%;
+}
+
+.timeline-node h3 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.timeline-node p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+
+/* Filtro Escuro Geral */
+
+.dark-filter {
+    filter: brightness(0.3) grayscale(0.5);
+}
+
+
+/* Jumpscare Tela Inteira Overlay */
+
+#jumpscare-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#jumpscare-img {
+    height: 100vh;
+    width: auto;
+    animation: shake 0.05s infinite;
+}
+
+
+/* Fantasma Espreitador nos Cantos */
+
+#ghost-animatronic {
+    position: fixed;
+    width: 90px;
+    height: 90px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 9999;
+    cursor: pointer;
+    filter: brightness(0.5) drop-shadow(0 0 5px #ff003c);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* Animações nativas */
+
+@keyframes pulse {
+    from {
+        opacity: 0.3;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.95;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0.98;
+    }
+}
+
+@keyframes shake {
+    0% {
+        transform: translate(3px, 1px) rotate(0deg);
+    }
+    50% {
+        transform: translate(-2px, -1px) rotate(-1deg);
+    }
+    100% {
+        transform: translate(1px, 2px) rotate(1deg);
+    }
+}
+
+
+/* Responsividade Básica para Monitores Menores/Celulares */
+
+@media (max-width: 900px) {
+    .office-layout {
+        grid-template-columns: 1fr;
+    }
+    .wall-left,
+    .wall-right {
+        border: none;
+        background: #0d0d0d;
+    }
+    .grid-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Configurações do Grid da Página Inicial */
+
+.section-divider {
+    color: #444;
+    font-size: 1rem;
+    margin: 30px 0 15px 0;
+    border-bottom: 1px solid #222;
+    padding-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.grid-content-home {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+
+/* Cards Estilo Monitor de Câmera Antigo */
+
+.home-terminal-card {
+    background-color: #0b0b0b;
+    border: 1px solid #222;
+    border-top: 3px solid #333;
+    padding: 18px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.2s;
+}
+
+.home-terminal-card p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: #888;
+}
+
+.terminal-card-header {
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* Status do Terminal */
+
+.status-ok {
+    color: #00ff66 !important;
+    font-weight: bold;
+    font-size: 0.75rem !important;
+}
+
+.status-warning {
+    color: #ffcc00 !important;
+    font-weight: bold;
+    font-size: 0.75rem !important;
+    animation: pulse 1s infinite alternate;
+}
+
+
+/* Links que simulam botões de terminal */
+
+.terminal-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 8px;
+    background-color: #000;
+    border: 1px solid #333;
+    margin-top: auto;
+    transition: 0.2s;
+}
+
+
+/* Cores Temáticas para dar Match com o Header */
+
+.border-purple {
+    border-top-color: #9933ff;
+}
+
+.text-purple {
+    color: #9933ff;
+}
+
+.link-purple {
+    color: #9933ff;
+    border-color: #9933ff;
+}
+
+.link-purple:hover {
+    background: #9933ff;
+    color: #000;
+    box-shadow: 0 0 10px #9933ff;
+}
+
+.border-pink {
+    border-top-color: #ff0066;
+}
+
+.text-pink {
+    color: #ff0066;
+}
+
+.link-pink {
+    color: #ff0066;
+    border-color: #ff0066;
+}
+
+.link-pink:hover {
+    background: #ff0066;
+    color: #000;
+    box-shadow: 0 0 10px #ff0066;
+}
+
+.border-yellow {
+    border-top-color: #ffcc00;
+}
+
+.text-yellow {
+    color: #ffcc00;
+}
+
+.link-yellow {
+    color: #ffcc00;
+    border-color: #ffcc00;
+}
+
+.link-yellow:hover {
+    background: #ffcc00;
+    color: #000;
+    box-shadow: 0 0 10px #ffcc00;
+}
+
+
+/* Ajuste de efeito Hover nos Cards */
+
+.home-terminal-card:hover {
+    background-color: #111;
+    border-color: #444;
+}
+
+
+/* Customizações para a Página de Jogos */
+
+.scrollable-content {
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+
+/* Estilização da Barra de Rolagem Retro */
+
+.scrollable-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scrollable-content::-webkit-scrollbar-track {
+    background: #050505;
+}
+
+.scrollable-content::-webkit-scrollbar-thumb {
+    background: #9933ff;
+    /* Cor roxa dos jogos */
+    border-radius: 3px;
+}
+
+
+/* Placa da Pirate Cove */
+
+.pirate-sign {
+    font-family: monospace;
+    background: #200;
+    color: #ff3333;
+    border: 2px dashed #ff0000;
+    padding: 5px;
+    font-size: 0.7rem;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 8px #ff0000;
+}
+
+
+/* Boneco do Foxy Clicável */
+
+.foxy-plush {
+    width: 65px;
+    height: 75px;
+    background-image: url('imagens/foxy_plush.png');
+    /* Certifica-te de ter essa imagem ou um PNG do foxy */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin: 0 auto;
+    cursor: pointer;
+    filter: drop-shadow(0 0 5px rgba(255, 0, 0, 0.5));
+    transition: transform 0.1s ease, filter 0.2s;
+}
+
+.foxy-plush:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 12px #ff0000);
+}
+
+.foxy-plush:active {
+    transform: scale(0.95);
+}
+
+
+/* Faz o painel central ocupar todo o espaço restante quando não há parede direita */
+
+.full-screen {
+    grid-column: span 2;
+    /* Ocupa o espaço do centro + o espaço da ventoinha */
+    max-height: 72vh;
+}
+
+
+/* --- LAYOUT ULTRA ELABORADO: ARQUIVO DE JOGOS --- */
+
+.container-expanded {
+    border: 3px solid #5a189a !important;
+    /* Moldura roxa neon reforçada */
+    box-shadow: 0 0 30px rgba(153, 51, 255, 0.3) !important;
+}
+
+.hacker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #06020f;
+    padding: 12px 20px;
+    border-bottom: 2px solid #5a189a;
+}
+
+.red-glow {
+    box-shadow: 0 0 10px #ff0000;
+    background-color: #ff0000;
+}
+
+.matrix-nav {
+    display: flex;
+    gap: 10px;
+}
+
+.matrix-btn {
+    font-family: monospace;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    text-decoration: none;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 2px;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+.matrix-btn.active.b-purple {
+    background: #5a189a;
+    color: #fff;
+    border-color: #9d4edd;
+    box-shadow: 0 0 12px #5a189a;
+}
+
+.matrix-btn:hover:not(.active) {
+    background: #111;
+    border-color: #888;
+}
+
+
+/* Estrutura Dividida Lateralmente */
+
+.hacker-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 75vh;
+    background: #020105;
+}
+
+
+/* --- PAREDE ESQUERDA: PIRATE COVE INDUSTRIAL --- */
+
+.pirate-cove-wall {
+    background: #08040f;
+    border-right: 2px solid #5a189a;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cove-header {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #ff0055;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    width: 100%;
+    border-bottom: 1px solid #220515;
+    padding-bottom: 5px;
+}
+
+.curtain-container {
+    width: 100%;
+    height: 250px;
+    background: linear-gradient(135deg, #150000 0%, #300000 100%);
+    border: 3px solid #ff0055;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 0 20px #000;
+}
+
+.warning-tape {
+    background: #ffcc00;
+    color: #000;
+    font-weight: bold;
+    font-size: 0.7rem;
+    font-family: monospace;
+    padding: 4px 0;
+    width: 130%;
+    text-align: center;
+    transform: rotate(-15deg);
+    position: absolute;
+    top: 30px;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+.its-me-flicker {
+    font-family: monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgba(255, 0, 85, 0.2);
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0);
+    margin-bottom: 20px;
+    animation: flickerText 3s infinite alternate;
+}
+
+
+/* O Gatilho Hacker do Foxy */
+
+.foxy-interactive-trigger {
+    width: 80px;
+    height: 80px;
+    background: #000;
+    border: 2px dashed #ff0055;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.2);
+}
+
+
+/* Ícone de Gancho feito em Puro CSS */
+
+.hook-icon {
+    width: 20px;
+    height: 25px;
+    border: 3px solid #888;
+    border-top: none;
+    border-left: none;
+    border-bottom-right-radius: 15px;
+    transform: rotate(45deg);
+    position: relative;
+}
+
+.hook-icon::before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 4px;
+    background: #555;
+    top: -4px;
+    right: -4px;
+}
+
+.foxy-interactive-trigger:hover {
+    transform: scale(1.15) rotate(18deg);
+    border-color: #ff0000;
+    background: #20020b;
+    box-shadow: 0 0 25px #ff0055;
+}
+
+.foxy-interactive-trigger:hover .hook-icon {
+    border-color: #ff0055;
+}
+
+.cove-footer {
+    font-family: monospace;
+    font-size: 0.65rem;
+    color: #555;
+    margin-top: auto;
+    text-align: center;
+}
+
+
+/* --- PAINEL CENTRAL: TERMINAL DE SIMULAÇÃO --- */
+
+.terminal-main-screen {
+    padding: 25px;
+    background: #030107;
+}
+
+.scroll-hacker {
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+.scroll-hacker::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-hacker::-webkit-scrollbar-track {
+    background: #04020a;
+}
+
+.scroll-hacker::-webkit-scrollbar-thumb {
+    background: #5a189a;
+    border-radius: 4px;
+}
+
+.scroll-hacker::-webkit-scrollbar-thumb:hover {
+    background: #9d4edd;
+}
+
+.terminal-alert-banner {
+    background: rgba(90, 24, 154, 0.08);
+    border: 1px solid #320d5c;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 25px;
+}
+
+.glitch-title {
+    font-family: monospace;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #9d4edd;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-shadow: 0 0 8px rgba(157, 78, 221, 0.6);
+}
+
+.console-sub {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+
+/* Grid Super Avançado de Módulos (Cards) */
+
+.modules-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.hacker-card {
+    background: #07040d;
+    border: 1px solid #1f0f33;
+    border-radius: 4px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: all 0.25s ease;
+}
+
+.hacker-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #5a189a, transparent);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.file-code {
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: #5a189a;
+    font-weight: bold;
+}
+
+.danger-level {
+    font-family: monospace;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 2px;
+    background: #222;
+}
+
+.danger-level.extreme {
+    color: #ff0055;
+    background: rgba(255, 0, 85, 0.1);
+    border: 1px solid rgba(255, 0, 85, 0.3);
+}
+
+.danger-level.critical {
+    color: #ff5500;
+    background: rgba(255, 85, 0, 0.1);
+    border: 1px solid rgba(255, 85, 0, 0.3);
+}
+
+.danger-level.high {
+    color: #ffcc00;
+    background: rgba(255, 204, 0, 0.1);
+    border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.danger-level.medium {
+    color: #00ff66;
+    background: rgba(0, 255, 102, 0.1);
+    border: 1px solid rgba(0, 255, 102, 0.3);
+}
+
+.game-title {
+    font-family: monospace;
+    font-size: 1.05rem;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.diag-row {
+    font-family: monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #aaa;
+}
+
+.diag-row strong {
+    color: #9d4edd;
+    display: block;
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+
+/* Barra de Progresso Decorativa Industrial */
+
+.tech-bar {
+    width: 100%;
+    height: 3px;
+    background: #11091f;
+    border-radius: 2px;
+    margin-top: auto;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #5a189a, #9d4edd);
+    box-shadow: 0 0 8px #9d4edd;
+}
+
+
+/* Animações e Hovers Inteligentes */
+
+.hacker-card:hover {
+    transform: translateY(-4px);
+    border-color: #5a189a;
+    background: #0c0717;
+    box-shadow: 0 10px 20px rgba(90, 24, 154, 0.15);
+}
+
+@keyframes flickerText {
+    0%,
+    18%,
+    22%,
+    25%,
+    53%,
+    57%,
+    100% {
+        color: rgba(255, 0, 85, 0.3);
+        text-shadow: 0 0 10px rgba(255, 0, 85, 0.1);
+    }
+    20%,
+    24%,
+    55% {
+        color: rgba(255, 0, 85, 0.9);
+        text-shadow: 0 0 15px #ff0055, 0 0 30px #ff0055;
+    }
+}
+
+
+/* --- LAYOUT ULTRA ELABORADO: ESTÉTICA DE FNAF 2 & WITHERED FOXY --- */
+
+
+/* Moldura do Monitor estilo Tubo de Vidro (FNAF 2) */
+
+.container-fnaf2 {
+    border: 3px solid #1a3322 !important;
+    /* Verde industrial gasto */
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.9), 0 0 30px rgba(34, 139, 34, 0.2) !important;
+    background: #000;
+}
+
+
+/* Overlay de Estática Analógica das Câmaras de 1987 */
+
+.fnaf2-static-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://media.giphy.com/media/oEI9uBYSzZtpS/giphy.gif') repeat;
+    /* Estática clássica de FNAF */
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 99;
+}
+
+
+/* Header com Visual de Monitor de Segurança */
+
+.fnaf2-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #08120b;
+    /* Tom esverdeado de terminal antigo */
+    padding: 10px 20px;
+    border-bottom: 2px solid #1a3322;
+    font-family: monospace;
+}
+
+.matrix-btn.active.b-fnaf2 {
+    background: #1e3d29;
+    color: #00ff66;
+    border-color: #00ff66;
+    box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+}
+
+
+/* Componente de Bateria da Lanterna (FNAF 2 UI) */
+
+.flashlight-battery {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #000;
+    padding: 4px 10px;
+    border: 1px solid #1a3322;
+}
+
+.battery-text {
+    font-size: 0.75rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.battery-cells {
+    display: flex;
+    gap: 3px;
+}
+
+.cell {
+    width: 12px;
+    height: 14px;
+    background: #00ff66;
+    box-shadow: 0 0 5px #00ff66;
+}
+
+
+/* --- PAREDE ESQUERDA: PARTS/SERVICE CAM 08 --- */
+
+.hacker-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 75vh;
+    background: #040805;
+}
+
+.fnaf2-cove {
+    background: linear-gradient(135deg, #1f0505 0%, #0d0101 100%) !important;
+    border: 3px solid #731818 !important;
+    /* Vermelho ferrugem */
+    box-shadow: inset 0 0 30px #000 !important;
+}
+
+.withered-flicker {
+    font-family: monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #a62424;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 5px rgba(166, 36, 36, 0.5);
+    animation: textMalfunction 2s infinite;
+}
+
+
+/* Botão Radar Radar / Flashlight do Foxy */
+
+.radar-ping {
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    border: 2px solid rgba(255, 42, 42, 0.4);
+    border-radius: 50%;
+    animation: pingEffect 1.5s infinite ease-out;
+}
+
+
+/* --- ECOE CRT DE JOGOS (Verde e Vermelho Ferrugem) --- */
+
+.fnaf2-screen {
+    background: #030805 !important;
+}
+
+.fnaf2-alert-banner {
+    background: rgba(26, 51, 34, 0.2);
+    border-left: 4px solid #a62424;
+    /* Linha de perigo do Foxy */
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* Cards Estilo Monitor Gasto */
+
+.fnaf2-card {
+    background: #050d08;
+    border: 1px solid #14261a;
+    border-radius: 2px;
+    padding: 18px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+
+/* Destacar o Card do FNAF 2 com a identidade do Withered Foxy */
+
+.targeted-card {
+    border: 1px solid #731818 !important;
+    background: #120505 !important;
+    box-shadow: 0 0 15px rgba(115, 24, 24, 0.2);
+}
+
+.targeted-card .game-title {
+    color: #ff3333 !important;
+    text-shadow: 0 0 8px #731818;
+}
+
+.targeted-card .diag-row strong {
+    color: #ff7700 !important;
+}
+
+
+/* Detalhes de Texto do Terminal */
+
+.foxy-file-code {
+    font-family: monospace;
+    font-size: 0.7rem;
+    color: #00ff66;
+    /* Código verde de computador de 87 */
+}
+
+.targeted-card .foxy-file-code {
+    color: #ff7700;
+}
+
+.game-title {
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: #cbd9cc;
+    margin-top: 5px;
+    margin-bottom: 12px;
+}
+
+.diag-row strong {
+    color: #44aa66;
+    /* Subtítulos verdes CRT */
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+
+/* Barras de Carregamento Analógicas */
+
+.fnaf2-progress {
+    width: 100%;
+    height: 4px;
+    background: #09140e;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00ff66;
+    box-shadow: 0 0 6px #00ff66;
+}
+
+.targeted-card .progress-fill {
+    background: linear-gradient(90deg, #731818, #ff3333) !important;
+    box-shadow: 0 0 8px #ff3333 !important;
+}
+
+
+/* Animações de Interferência */
+
+.alert-pulse {
+    animation: pulseDanger 1s infinite alternate;
+}
+
+@keyframes pulseDanger {
+    0% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 12px #ff3333;
+    }
+}
+
+@keyframes textMalfunction {
+    0%,
+    90%,
+    94%,
+    98%,
+    100% {
+        opacity: 1;
+    }
+    92%,
+    96% {
+        opacity: 0.3;
+        color: #ff3333;
+    }
+}
+
+@keyframes pingEffect {
+    0% {
+        transform: scale(0.9);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+
+/* Hover nos Filtros CRT */
+
+.fnaf2-card:hover:not(.targeted-card) {
+    border-color: #00ff66;
+    background: #08170e;
+    transform: scale(1.01);
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freddy Fazbear's Retro Hub | The Games</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Padronização e Reset para o Monitor esticar até o fim da página */
+        
+        html,
+        body {
+            height: auto !important;
+            min-height: 100vh !important;
+            overflow-x: hidden !important;
+            overflow-y: visible !important;
+        }
+        /* Faz a moldura amarela grossa seguir todo o conteúdo perfeitamente */
+        
+        .monitor-frame {
+            height: auto !important;
+            min-height: calc(100vh - 20px) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            margin: 10px !important;
+            box-sizing: border-box !important;
+            padding-bottom: 40px !important;
+            overflow: visible !important;
+        }
+        
+        .office-layout {
+            display: flex !important;
+            width: 100% !important;
+            gap: 20px !important;
+            align-items: flex-start !important;
+            flex: 1 !important;
+            height: auto !important;
+        }
+        /* Barra Lateral Esquerda acompanhando o scroll exatamente igual às outras páginas */
+        
+        .wall-left {
+            position: sticky !important;
+            top: 20px !important;
+            z-index: 10 !important;
+            flex-shrink: 0 !important;
+            height: auto !important;
+        }
+        /* Tela Central sem nenhuma trava de altura ou barra de rolagem interna */
+        
+        .main-screen {
+            flex: 1 !important;
+            min-width: 0 !important;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="scanlines"></div>
+
+    <audio id="jumpscare-sound" src="sons/grito.mp3" preload="auto"></audio>
+    <audio id="ambient-music-1" src="sons/musica_fundo.mp3" loop preload="auto"></audio>
+    <audio id="ambient-music-2" src="sons/musica_fundo.mp3" loop preload="auto"></audio>
+    <audio id="bb-hello" src="https://www.myinstants.com/media/sounds/echo3b.mp3" preload="auto"></audio>
+    <audio id="bb-laugh" src="https://www.myinstants.com/media/sounds/echo4b.mp3" preload="auto"></audio>
+
+    <div id="jumpscare-overlay" class="hidden">
+        <img id="jumpscare-img" src="" alt="Jumpscare!">
+    </div>
+
+    <div id="ghost-animatronic" class="hidden"></div>
+
+    <div class="monitor-frame container-expanded">
+        <header>
+            <div class="live-indicator"><span class="blink-dot"></span> CAM_01: MAIN CORE GAMES</div>
+            <nav>
+                <a href="index.html" class="nav-btn btn-green">HOME</a>
+                <a href="jogos.html" class="nav-btn active btn-purple">THE GAMES</a>
+                <a href="midia.html" class="nav-btn btn-pink">MOVIES & BOOKS</a>
+                <a href="lore.html" class="nav-btn btn-yellow">THE LORE</a>
+            </nav>
+            <div class="terminal-title">FAZBEAR ENTERTAINMENT CENTRAL ARCHIVE</div>
+        </header>
+
+        <div class="office-layout">
+            <aside class="wall-left">
+                <div class="poster-celebrate">
+                    <img src="imagens/fnaf.png" alt="Freddy Poster" class="dark-filter">
+                    <h3>CELEBRATE!</h3>
+                </div>
+
+                <div class="plush-box" onclick="triggerClickJumpscare('puppet')">
+                    <img src="imagens/manequin.png" alt="marionetta">
+                    <p>> _1NT3R4T1V0_</p>
+                </div>
+            </aside>
+
+            <main class="main-screen">
+                <div class="welcome-banner">
+                    <h1>SISTEMA DE ARQUIVOS DE HARDWARE</h1>
+                    <h2>Registros Técnicos e Diagnósticos de Sobrevivência (FNaF 1 ao UCN)</h2>
+                </div>
+
+                <div class="grid-content">
+
+                    <div class="hacker-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_FNAF_01</span>
+                            <span class="danger-level low">RISCO: MODERADO</span>
+                        </div>
+                        <h2 class="game-title">Five Nights at Freddy's (2014)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> Pizzaria clássica dos anos 90, orçamento severamente limitado.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> Freddy Fazbear, Bonnie, Chica e Foxy.</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Gerenciamento crítico de energia elétrica (0-100%), controle de duas portas de segurança com luzes de corredor integradas e monitoramento de câmeras analógicas em tempo real.</div>
+                        </div>
+                        <div class="tech-bar">
+                            <div class="bar-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="hacker-card targeted-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_FNAF_02</span>
+                            <span class="danger-level high">RISCO: SEVERO</span>
+                        </div>
+                        <h2 class="game-title">Five Nights at Freddy's 2 (2014)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> Grande inauguração da nova e melhorada Freddy Fazbear's Pizza.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> 6 Modelos Withered originais degradados + 5 novos Toy Animatronics tecnológicos + Puppet e Balloon Boy.</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Escritório aberto sem portas de proteção, máscara vazia de Freddy Fazbear para camuflagem imediata, lanterna com bateria limitada e a corda remota na caixa de música do Puppet (CAM 11).</div>
+                        </div>
+                        <div class="fnaf2-progress">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="hacker-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_FNAF_03</span>
+                            <span class="danger-level medium">RISCO: ALTO</span>
+                        </div>
+                        <h2 class="game-title">Five Nights at Freddy's 3 (2015)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> Atração de terror de sobrevivência de vanguarda: Fazbear's Fright.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> 1 Ameaça física real (Springtrap) acompanhada por alucinações Phantom deformadas.</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Painel duplo de controle, reinicialização manual de sistemas de áudio, vídeo e ventilação, selamento de dutos de ar secundários e emissão de áudio falso do BB para distração.</div>
+                        </div>
+                        <div class="tech-bar">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="hacker-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_FNAF_04</span>
+                            <span class="danger-level high">RISCO: SEVERO</span>
+                        </div>
+                        <h2 class="game-title">Five Nights at Freddy's 4 (2015)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> Quarto de uma criança atormentada por pesadelos viscerais.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> Nightmare Variants (Freddy, Bonnie, Chica, Foxy, Fredbear e Nightmare).</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Total ausência de câmeras e monitores de segurança. Jogabilidade baseada puramente em áudio estereofônico 3D. Monitoramento tátil das duas portas laterais, closet central e cama atrás do jogador.</div>
+                        </div>
+                        <div class="tech-bar">
+                            <div class="bar-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="hacker-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_FNAF_SL</span>
+                            <span class="danger-level high">RISCO: CRÍTICO</span>
+                        </div>
+                        <h2 class="game-title">FNaF: Sister Location (2016)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> Instalação subterrânea de testes automatizados: Circus Baby's Entertainment.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> Animatrónicos avançados da linha Funtime, equipados com placas faciais expansíveis e IA de captura.</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Noites estruturadas em objetivos narrativos lineares, rastejamento técnico por dutos de ventilação pressurizados, manutenção elétrica sob choque e choques controlados.</div>
+                        </div>
+                        <div class="tech-bar">
+                            <div class="bar-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="hacker-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_FNAF_6</span>
+                            <span class="danger-level extreme">RISCO: INFERNAL</span>
+                        </div>
+                        <h2 class="game-title">Freddy Fazbear's Pizzeria Simulator (2017)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> Empreendimento comercial de simulação de franquia disfarçado de armadilha final.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> Salvaged Animatronics (Molten Freddy, Scraptrap, Scrap Baby e Lefty).</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Fase diurna de gerenciamento corporativo (compra de brinquedos e anúncios), seguida por fase noturna em computador central barulhento com radares térmicos e atratores de áudio nos dutos.</div>
+                        </div>
+                        <div class="tech-bar">
+                            <div class="bar-fill" style="width: 95%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="hacker-card">
+                        <div class="card-top">
+                            <span class="file-code">EXE_UCN_MAX</span>
+                            <span class="danger-level extreme">RISCO: INFERNAL</span>
+                        </div>
+                        <h2 class="game-title">Ultimate Custom Night (2018)</h2>
+                        <div class="card-body">
+                            <div class="diag-row"><strong>AMBIENTAÇÃO:</strong> O purgatório eterno customizável do universo de fnaf.</div>
+                            <div class="diag-row"><strong>INIMIGOS ATIVOS:</strong> Mais de 50 animatrónicos simultâneos com níveis de dificuldade ajustáveis de 0 a 20.</div>
+                            <div class="diag-row"><strong>MECÂNICAS CHAVE:</strong> Controle absoluto de portas, tubulações, dutos de ar condicionado, dois ventiladores, caixas de música globais, aquecedores, moedas Faz-Coins e ferramentas de armadilha contra dezenas de mecânicas
+                                sobrepostas.
+                            </div>
+                        </div>
+                        <div class="tech-bar">
+                            <div class="bar-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

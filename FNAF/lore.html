@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freddy Fazbear's Retro Hub | The Lore</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ajuste do layout geral para rolar com a página */
+        
+        .monitor-frame {
+            height: auto;
+            /* Permite que o frame estique com o conteúdo */
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+        
+        .office-layout {
+            display: flex;
+            width: 100%;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        /* TELA CENTRAL: Agora sem altura fixa e sem overflow interno */
+        
+        .main-screen {
+            flex: 1;
+            min-width: 0;
+            height: auto;
+            overflow: visible !important;
+            /* Elimina qualquer barra de rolagem interna */
+        }
+        /* LADO DIREITO: Fixo no topo enquanto o centro cresce */
+        
+        .wall-right {
+            width: 220px;
+            min-width: 220px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: sticky;
+            top: 20px;
+            /* Faz o painel direito acompanhar suavemente a rolagem se necessário */
+        }
+        /* Grelha dos Dropdowns */
+        
+        .lore-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            align-items: start;
+        }
+        
+        .lore-dropdown {
+            background-color: #0b0b0b;
+            border: 1px solid #333;
+            border-left: 4px solid #ffcc00;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .full-width-box {
+            grid-column: 1 / -1;
+        }
+        
+        .lore-dropdown[open] {
+            border-color: #ffcc00;
+            background-color: #111;
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.1);
+        }
+        
+        .lore-summary {
+            padding: 12px 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #ffcc00;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        
+        .lore-summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .lore-summary::after {
+            content: '▲';
+            font-size: 0.7rem;
+            transition: transform 0.2s;
+            transform: rotate(180deg);
+            color: #444;
+        }
+        
+        .lore-dropdown[open] .lore-summary::after {
+            transform: rotate(0deg);
+            color: #ffcc00;
+        }
+        
+        .lore-dropdown-content {
+            padding: 0 15px 15px 15px;
+            border-top: 1px dashed #222;
+            padding-top: 12px;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #a0a5a8;
+        }
+        
+        .lore-sub-title {
+            color: #fff;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .lore-box-resumo {
+            background: #050505;
+            border: 1px solid #222;
+            padding: 8px;
+            margin-bottom: 10px;
+            border-radius: 2px;
+        }
+        
+        .lore-box-resumo strong {
+            color: #ff003c;
+        }
+        
+        .lore-list {
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+        
+        .lore-list li {
+            margin-bottom: 4px;
+        }
+        
+        .poster-celebrate img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="scanlines"></div>
+
+    <!-- Sons do Site -->
+    <audio id="jumpscare-sound" src="sons/grito.mp3" preload="auto"></audio>
+    <audio id="ambient-music-1" src="sons/musica_fundo.mp3" loop preload="auto"></audio>
+    <audio id="ambient-music-2" src="sons/musica_fundo.mp3" loop preload="auto"></audio>
+    <audio id="bb-hello" src="https://www.myinstants.com/media/sounds/echo3b.mp3" preload="auto"></audio>
+    <audio id="bb-laugh" src="https://www.myinstants.com/media/sounds/echo4b.mp3" preload="auto"></audio>
+
+    <div id="jumpscare-overlay" class="hidden">
+        <img id="jumpscare-img" src="" alt="Jumpscare!">
+    </div>
+
+    <div id="ghost-animatronic" class="hidden"></div>
+
+    <div class="monitor-frame" style="border-color: #ffcc00; box-shadow: 0 0 20px rgba(255,204,0,0.15);">
+        <header>
+            <div class="live-indicator" style="color: #ffcc00;"><span class="blink-dot" style="background-color: #ffcc00;"></span> CAM_03: BANCO DE DADOS CRIPTOGRAFADO</div>
+            <nav>
+                <a href="index.html" class="nav-btn btn-green">HOME</a>
+                <a href="jogos.html" class="nav-btn btn-purple">THE GAMES</a>
+                <a href="midia.html" class="nav-btn btn-pink">MOVIES & BOOKS</a>
+                <a href="lore.html" class="nav-btn active btn-yellow">THE LORE</a>
+            </nav>
+            <div class="terminal-title">FREDDY FAZBEAR'S RETRO HUB</div>
+        </header>
+
+        <div class="office-layout">
+
+            <!-- TELA CENTRAL DE LORE (JUNTO DA PÁGINA) -->
+            <main class="main-screen">
+                <div class="welcome-banner">
+                    <h1 style="color: #fff; font-size: 1.6rem;">📜 FIVE NIGHTS AT FREDDY’S — LORE COMPLETA</h1>
+                    <h2 style="color: #ffcc00; font-size: 0.95rem;">Selecione os módulos do sistema para expandir as diretrizes da lore.</h2>
+                </div>
+
+                <div class="lore-container">
+
+                    <!-- 1. VISÃO GERAL -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">VISÃO GERAL</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Five Nights at Freddy’s</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Franquia de horror criada por Scott Cawthon.</div>
+                            <p><strong>Conteúdo:</strong> A história gira em torno da empresa Fazbear Entertainment, marcada por assassinatos, animatrônicos possuídos e experimentos com energia emocional.</p>
+                        </div>
+                    </details>
+
+                    <!-- 2. ORIGEM DA EMPRESA -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">ORIGEM DA EMPRESA</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Fredbear’s Family Diner</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Primeiro restaurante da franquia.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Animatrônicos: Fredbear e Spring Bonnie</li>
+                                <li>Introdução dos trajes springlock</li>
+                                <li>Primeiro local associado às tragédias</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 3. FUNDADORES -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">FUNDADORES</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Henry Emily</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Co-fundador e engenheiro.</div>
+                            <p style="margin-bottom: 15px;"><strong>Conteúdo:</strong> Henry Emily criou os primeiros animatrônicos e mais tarde tenta encerrar o ciclo de tragédias da empresa.</p>
+
+                            <div class="lore-sub-title">▶ William Afton</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Antagonista principal.</div>
+                            <p><strong>Conteúdo:</strong> William Afton é responsável pelos assassinatos e experimentos com vida após a morte.</p>
+                        </div>
+                    </details>
+
+                    <!-- 4. FAMÍLIA AFTON -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">FAMÍLIA AFTON</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Estrutura familiar</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Família central da lore.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Michael Afton (filho mais velho)</li>
+                                <li>Elizabeth Afton (morre em Circus Baby)</li>
+                                <li>Crying Child (Mordida de 1983)</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 5. MORDIDA DE 1983 -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">MORDIDA DE 1983</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Evento principal</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Tragédia em Fredbear’s.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Criança (Crying Child) é mordida por Fredbear</li>
+                                <li>Evento encerra a era do restaurante original</li>
+                                <li>Forte impacto na linha temporal</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 6. INCIDENTE DAS CRIANÇAS -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">INCIDENTE DAS CRIANÇAS (MCI)</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Assassinatos de William Afton</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Evento central da lore.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>William Afton assassina várias crianças</li>
+                                <li>Corpos são escondidos em animatrônicos</li>
+                                <li>Possessões: Freddy, Bonnie, Chica, Foxy e Golden Freddy</li>
+                                <li>A Puppet ajuda a “ativar” as almas</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 7. FNAF 2 -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">FNAF 2</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Segunda geração da pizzaria</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Pré-FNaF 1.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Modelos Animatrónicos Toy ativos</li>
+                                <li>Investigação policial ativa</li>
+                                <li>Incidente da Mordida de 1987</li>
+                                <li>Fechamento do restaurante</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 8. FNAF 1 -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">FNAF 1</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Reabertura da pizzaria</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Versão decadente.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Animatrônicos antigos retornam reconstruídos</li>
+                                <li>Funcionamento técnico instável</li>
+                                <li>Eventos sobrenaturais continuam no turno da noite</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 9. SISTER LOCATION -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">SISTER LOCATION</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Instalação subterrânea</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Experimentos avançados.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Criada pela Afton Robotics</li>
+                                <li>Circus Baby causa a morte de Elizabeth</li>
+                                <li>Ennard usa o corpo de Michael Afton para escapar</li>
+                                <li>Experimentos com animatrónicos inteligentes</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 10. FNAF 3 -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">FNAF 3</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Horror Attraction</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Retorno das lendas.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Springtrap é encontrado (William Afton preso no fato)</li>
+                                <li>Pizzaria vira atração de terror</li>
+                                <li>Incêndio destrói o local por completo</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 11. FNAF 6 -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">FNAF 6</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Pizzeria Simulator</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Plano final de Henry.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Reunião de entidades: Springtrap, Scrap Baby, Molten Freddy e Lefty (Puppet)</li>
+                                <li>Incêndio final planejado por Henry Emily</li>
+                                <li>Objetivo: libertar as almas presas</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 12. ULTIMATE CUSTOM NIGHT -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">ULTIMATE CUSTOM NIGHT</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Punição de William</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Tormento eterno.</div>
+                            <p><strong>Conteúdo:</strong> William Afton é preso em um ciclo de sofrimento contínuo (origem exata debatida na comunidade).</p>
+                        </div>
+                    </details>
+
+                    <!-- 13. HELP WANTED -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">HELP WANTED</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Realidade virtual</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Recriação da história.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Fazbear Entertainment cria um jogo VR</li>
+                                <li>Surge Glitchtrap</li>
+                                <li>Possível consciência de William Afton no sistema</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 14. SECURITY BREACH -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">SECURITY BREACH</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Mega Pizzaplex</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Nova era.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Gregory e Glamrock Freddy</li>
+                                <li>Instabilidade do complexo</li>
+                                <li>Revelação do Mimic</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 15. RUIN -->
+                    <details class="lore-dropdown">
+                        <summary class="lore-summary">RUIN</summary>
+                        <div class="lore-dropdown-content">
+                            <div class="lore-sub-title">▶ Continuação direta</div>
+                            <div class="lore-box-resumo"><strong>Resumo:</strong> Pizzaplex em ruínas.</div>
+                            <p><strong>Conteúdo:</strong></p>
+                            <ul class="lore-list">
+                                <li>Exploração do prédio destruído</li>
+                                <li>Presença do Mimic mais evidente</li>
+                                <li>Nova fase da lore</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <!-- 16. CONCEITOS CHAVE -->
+                    <details class="lore-dropdown full-width-box">
+                        <summary class="lore-summary">CONCEITOS CHAVE</summary>
+                        <div class="lore-dropdown-content">
+                            <p><strong>• Remnant:</strong> Energia emocional ligada à alma.</p>
+                            <p><strong>• Agony:</strong> Energia derivada de dor intensa.</p>
+                            <p><strong>• Springlock:</strong> Traje híbrido perigoso entre humano e animatrônico.</p>
+                            <p><strong>• The Mimic:</strong> IA que aprende comportamentos humanos e os replica.</p>
+                        </div>
+                    </details>
+
+                    <!-- 17. CONCLUSÃO -->
+                    <details class="lore-dropdown full-width-box">
+                        <summary class="lore-summary">CONCLUSÃO</summary>
+                        <div class="lore-dropdown-content">
+                            <p style="font-size: 0.9rem; color: #fff; line-height: 1.6;">A história de FNaF é uma sequência de eventos interligados envolvendo tragédias, tecnologia e fenômenos sobrenaturais dentro da Fazbear Entertainment, formando uma narrativa fragmentada e não linear.</p>
+                        </div>
+                    </details>
+
+                </div>
+            </main>
+
+            <!-- LADO DIREITO: Fica grudado no topo ao rolar -->
+            <aside class="wall-left">
+                <!-- Poster Classic -->
+                <div class="poster-celebrate" style="border-color: #ffcc00; margin-top: 10px;">
+                    <img src="imagens/fnaf.png" alt="Freddy Poster" class="dark-filter">
+                    <h3 style="color: #ffcc00; font-size: 0.75rem; letter-spacing: 1px; text-align: center; margin-top: 5px;">CELEBRATE!</h3>
+                </div>
+
+                <!-- Painel de Status -->
+                <div class="intro-box" style="border-color: #ffcc00; background-color: #000; padding: 10px; font-size: 0.7rem; line-height: 1.4;">
+                    <h4 style="color: #fff; border-bottom: 1px solid #ffcc00; padding-bottom: 3px; margin-bottom: 6px; font-size: 0.75rem;">📟 CENTRAL MONITOR</h4>
+                    <p style="color: #ffcc00;">SISTEMA: <span style="color:#00ff66; font-weight:bold;">OPERACIONAL</span></p>
+                    <p style="color: #ffcc00;">CRIPTO: <span style="color:#ffcc00; font-weight:bold;">CAM_03_DEC</span></p>
+                    <p style="border-top: 1px dashed #333; margin-top: 5px; padding-top: 5px; color: #a0a5a8; font-size: 0.6rem;">Dados sincronizados com o banco Fazbear.</p>
+                </div>
+
+                <!-- Feed de Vídeo (Monitor de Segurança) -->
+                <div class="video-monitor-box" style="margin-top: 15px; text-align: center;">
+                    <div style="border: 2px solid #ffcc00; background-color: #000; padding: 4px; border-radius: 4px; box-shadow: 0 0 10px rgba(255, 204, 0, 0.15); line-height: 0;">
+                        <!-- URL corrigida para /embed/ para permitir a reprodução no iframe -->
+                        <iframe src="https://www.youtube.com/embed/iHGPxkQMkZs" style="width: 100%; height: 150px; border: none; filter: grayscale(0.3) brightness(0.8);" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+            </iframe>
+                    </div>
+                    <p style="color: #ffcc00; font-size: 0.65rem; margin-top: 6px; font-family: monospace; letter-spacing: 1px;">
+                        > _FEED_L0R3_AT1V0_
+                    </p>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

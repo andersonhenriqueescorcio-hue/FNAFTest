@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freddy Fazbear's Retro Hub | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="scanlines"></div>
+
+    <!-- Sons do Site (Coloca logo abaixo do <body>) -->
+    <audio id="jumpscare-sound" src="sons/grito.mp3" preload="auto"></audio>
+    <audio id="ambient-music-1" src="sons/musica_fundo.mp3" loop preload="auto"></audio>
+    <audio id="ambient-music-2" src="sons/musica_fundo.mp3" loop preload="auto"></audio>
+    <audio id="bb-hello" src="https://www.myinstants.com/media/sounds/echo3b.mp3" preload="auto"></audio>
+    <audio id="bb-laugh" src="https://www.myinstants.com/media/sounds/echo4b.mp3" preload="auto"></audio>
+    <div id="jumpscare-overlay" class="hidden">
+        <img id="jumpscare-img" src="" alt="Jumpscare!">
+    </div>
+
+    <div id="ghost-animatronic" class="hidden"></div>
+
+    <div class="monitor-frame">
+        <header>
+            <div class="live-indicator"><span class="blink-dot"></span> LIVE FEED</div>
+            <nav>
+                <a href="index.html" class="nav-btn active btn-green">HOME</a>
+                <a href="jogos.html" class="nav-btn btn-purple">THE GAMES</a>
+                <a href="midia.html" class="nav-btn btn-pink">MOVIES & BOOKS</a>
+                <a href="lore.html" class="nav-btn btn-yellow">THE LORE</a>
+            </nav>
+            <div class="terminal-title">FREDDY FAZBEAR'S RETRO HUB</div>
+        </header>
+
+        <div class="office-layout">
+
+            <aside class="wall-left">
+                <div class="poster-celebrate">
+                    <img src="imagens/fnaf.png" alt="Freddy Poster" class="dark-filter">
+                    <h3>CELEBRATE!</h3>
+                </div>
+
+                <div class="plush-box" onclick="triggerClickJumpscare('goldenfreddy')">
+                    <img src="imagens/golden.png" alt="Pelúcia do Freddy">
+                    <p>CLIQUE EM MIM...</p>
+                </div>
+            </aside>
+
+            <main class="main-screen">
+                <div class="welcome-banner">
+                    <h1>FREDDY FAZBEAR'S PIZZA:</h1>
+                    <h2>Where Nostalgia & Terror Meet</h2>
+                </div>
+
+                <div class="intro-box">
+                    <h3>NIGHT WATCH PROTOCOL</h3>
+                    <p>Atenção, novo guarda noturno. Você foi escalado para monitorar as câmeras do estabelecimento mais famoso dos anos 80 e 90. Use o painel de diagnóstico abaixo ou os botões superiores para navegar pelos arquivos confidenciais da Fazbear
+                        Entertainment.
+                    </p>
+                    <p class="warning-text">> Certifique-se de manter as portas fechadas se notar movimentações estranhas fora do seu monitor.</p>
+                </div>
+
+                <h2 class="section-divider">SISTEMAS DE MONITORAMENTO INTERNOS</h2>
+
+                <div class="grid-content-home">
+
+                    <div class="home-terminal-card border-purple">
+                        <div class="terminal-card-header text-purple">CAM_01: ARQUIVO DE JOGOS</div>
+                        <p>Acede ao banco de dados interativo de todas as simulações virtuais e mecânicas de sobrevivência. Desde o clássico escritório de 2014 até o colapso tecnológico do Mega Pizzaplex.</p>
+                        <p class="status-ok">> STATUS: ONLINE</p>
+                        <a href="jogos.html" class="terminal-link link-purple">ABRIR CÂMERA 01_</a>
+                    </div>
+
+                    <div class="home-terminal-card border-pink">
+                        <div class="terminal-card-header text-pink">CAM_02: MÍDIAS E REGISTOS</div>
+                        <p>Explora os ficheiros estendidos da marca. Detalhes de produção do filme da Blumhouse e os contos bizarros das antologias literárias (Fazbear Frights) que explicam as leis da agonia.</p>
+                        <p class="status-ok">> STATUS: ONLINE</p>
+                        <a href="midia.html" class="terminal-link link-pink">ABRIR CÂMERA 02_</a>
+                    </div>
+
+                    <div class="home-terminal-card border-yellow">
+                        <div class="terminal-card-header text-yellow">CAM_03: A LORE CRONOLÓGICA</div>
+                        <p>CUIDADO: Ficheiros confidenciais criptografados. Toda a verdade por trás dos assassinatos de William Afton, a criação dos trajes Springlocks e a trágica linha do tempo das almas perdidas.</p>
+                        <p class="status-warning">> STATUS: FICHEIRO CORROMPIDO</p>
+                        <a href="lore.html" class="terminal-link link-yellow">DESCRIPTOGRAFAR CÂMERA 03_</a>
+                    </div>
+
+                </div>
+            </main>
+
+            <!-- Parede Direita com Mesa do Guarda -->
+            <aside class="wall-right">
+                <div class="desk-area">
+                    <div class="fan"></div>
+                    <div class="monitor-mini"></div>
+                    <!-- O texto abaixo será atualizado segundo a segundo pelo JS -->
+                    <p class="hint-text" id="countdown-text">A INICIAR SISTEMAS...</p>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
